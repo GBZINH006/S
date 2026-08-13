@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="SmartClass IoT - Sistema inteligente de monitoramento e conforto da sala"
+    >
+
+    <title>SmartClass IoT | Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Ícones -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ========================================
+             SIDEBAR
+        ========================================= -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+
+                <div class="brand-info">
+                    <h1>SmartClass</h1>
+                    <span>IoT Dashboard</span>
+                </div>
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <span class="nav-title">MENU PRINCIPAL</span>
+
+                <div class="nav-item active" data-page="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </div>
+
+                <div class="nav-item" data-page="analytics">
+                    <i class="fa-solid fa-chart-area"></i>
+                    <span>Analytics</span>
+                </div>
+
+                <div class="nav-item" data-page="automation">
+                    <i class="fa-solid fa-sliders-h"></i>
+                    <span>Automação</span>
+                </div>
+
+                <span class="nav-title">SISTEMA</span>
+
+                <div class="nav-item" data-page="notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Notificações</span>
+                    <span class="notification-badge" id="sidebar-notification-count">0</span>
+                </div>
+
+                <div class="nav-item" data-page="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </div>
+
+            </nav>
+
+
+            <!-- Status do dispositivo -->
+
+            <div class="device-status">
+
+                <div class="status-header">
+                    <span class="status-dot"></span>
+                    <strong>ESP32 Desconectado</strong>
+                </div>
+
+                <small>
+                    Modo simulação ativo
+                </small>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ========================================
+             CONTEÚDO PRINCIPAL
+        ========================================= -->
+
+        <main class="main-content">
+
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div class="page-heading">
+
+                    <span class="page-overline">
+                        MONITORAMENTO INTELIGENTE
+                    </span>
+
+                    <h2>Dashboard</h2>
+
+                    <p>
+                        Visão geral das condições da sala em tempo real.
+                    </p>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <div class="connection-status">
+
+                        <span class="status-dot"></span>
+
+                        <div>
+                            <strong>Sistema online</strong>
+                            <small>ESP32 conectado</small>
+                        </div>
+
+                    </div>
+
+
+                    <button class="icon-button" data-page="notifications" title="Notificações">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span class="button-badge" id="notification-count">0</span>
+
+                    </button>
+
+
+                    <div class="user-profile">
+
+                        <div class="avatar">
+                            GB
+                        </div>
+
+                        <div class="user-info">
+                            <strong>SmartClass</strong>
+                            <span>Administrador</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ========================================
+                 CONTEÚDO
+            ========================================= -->
+
+            <section class="dashboard">
+
+
+                <!-- CARDS DE MONITORAMENTO -->
+
+                <div class="metrics-grid">
+
+
+                    <!-- Temperatura -->
+
+                    <article class="metric-card">
+
+                        <div class="metric-header">
+
+                            <div class="metric-icon temperature">
+                                <i class="fa-solid fa-temperature-half"></i>
+                            </div>
+
+                            <span class="metric-status normal">
+                                Normal
+                            </span>
+
+                        </div>
+
+                        <div class="metric-content">
+
+                            <span class="metric-label">
+                                Temperatura
+                            </span>
+
+                            <div class="metric-value">
+                                <strong>24.8</strong>
+                                <span>°C</span>
+                            </div>
+
+                            <small>
+                                <i class="fa-solid fa-arrow-down"></i>
+                                Dentro da faixa ideal
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Umidade -->
+
+                    <article class="metric-card">
+
+                        <div class="metric-header">
+
+                            <div class="metric-icon humidity">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+
+                            <span class="metric-status normal">
+                                Normal
+                            </span>
+
+                        </div>
+
+                        <div class="metric-content">
+
+                            <span class="metric-label">
+                                Umidade
+                            </span>
+
+                            <div class="metric-value">
+                                <strong>58</strong>
+                                <span>%</span>
+                            </div>
+
+                            <small>
+                                Umidade relativa do ar
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Luminosidade -->
+
+                    <article class="metric-card">
+
+                        <div class="metric-header">
+
+                            <div class="metric-icon light">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+
+                            <span class="metric-status attention">
+                                Atenção
+                            </span>
+
+                        </div>
+
+                        <div class="metric-content">
+
+                            <span class="metric-label">
+                                Luminosidade
+                            </span>
+
+                            <div class="metric-value">
+                                <strong>742</strong>
+                                <span>lx</span>
+                            </div>
+
+                            <small>
+                                Intensidade da iluminação
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Presença -->
+
+                    <article class="metric-card">
+
+                        <div class="metric-header">
+
+                            <div class="metric-icon presence">
+                                <i class="fa-solid fa-user-group"></i>
+                            </div>
+
+                            <span class="metric-status active">
+                                Detectada
+                            </span>
+
+                        </div>
+
+                        <div class="metric-content">
+
+                            <span class="metric-label">
+                                Presença
+                            </span>
+
+                            <div class="metric-value">
+                                <strong>18</strong>
+                                <span>pessoas</span>
+                            </div>
+
+                            <small>
+                                Pessoas detectadas na sala
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ÁREA DOS GRÁFICOS -->
+
+                <div class="dashboard-grid">
+
+
+                    <article class="panel chart-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-overline">
+                                    MONITORAMENTO
+                                </span>
+
+                                <h3>
+                                    Temperatura e umidade
+                                </h3>
+
+                            </div>
+
+                            <select class="period-select">
+
+                                <option>Últimas 24 horas</option>
+                                <option>Últimas 12 horas</option>
+                                <option>Última hora</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="chart-container">
+
+                            <canvas id="environmentChart"></canvas>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- STATUS -->
+
+                    <article class="panel environment-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-overline">
+                                    AMBIENTE
+                                </span>
+
+                                <h3>
+                                    Status da sala
+                                </h3>
+
+                            </div>
+
+                            <span class="live-indicator">
+                                <span></span>
+                                AO VIVO
+                            </span>
+
+                        </div>
+
+
+                        <div class="environment-status">
+
+                            <div class="environment-circle">
+
+                                <i class="fa-solid fa-house"></i>
+
+                                <strong>Normal</strong>
+
+                                <span>Ambiente estável</span>
+
+                            </div>
+
+
+                            <div class="status-details">
+
+                                <div class="status-detail">
+                                    <span>
+                                        <i class="fa-solid fa-temperature-half"></i>
+                                        Temperatura
+                                    </span>
+
+                                    <strong>24.8°C</strong>
+                                </div>
+
+                                <div class="status-detail">
+                                    <span>
+                                        <i class="fa-solid fa-droplet"></i>
+                                        Umidade
+                                    </span>
+
+                                    <strong>58%</strong>
+                                </div>
+
+                                <div class="status-detail">
+                                    <span>
+                                        <i class="fa-solid fa-sun"></i>
+                                        Iluminação
+                                    </span>
+
+                                    <strong>742 lx</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- AUTOMAÇÕES -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="panel-overline">
+                            AUTOMAÇÃO
+                        </span>
+
+                        <h3>Controle dos dispositivos</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="automation-grid">
+
+
+                    <!-- Iluminação -->
+
+                    <article class="automation-card">
+
+                        <div class="automation-icon light">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <div class="automation-info">
+
+                            <span>Iluminação</span>
+
+                            <strong>Ligada</strong>
+
+                            <small>
+                                Automação ativa
+                            </small>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked
+                                id="lightToggle"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </article>
+
+
+                    <!-- Ventilação -->
+
+                    <article class="automation-card">
+
+                        <div class="automation-icon ventilation">
+                            <i class="fa-solid fa-fan"></i>
+                        </div>
+
+                        <div class="automation-info">
+
+                            <span>Ventilação</span>
+
+                            <strong>Automática</strong>
+
+                            <small>
+                                Controle por temperatura
+                            </small>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="fanToggle"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </article>
+
+
+                    <!-- Presença -->
+
+                    <article class="automation-card">
+
+                        <div class="automation-icon presence">
+                            <i class="fa-solid fa-person"></i>
+                        </div>
+
+                        <div class="automation-info">
+
+                            <span>Presença</span>
+
+                            <strong>Detectada</strong>
+
+                            <small>
+                                Sensor ativo
+                            </small>
+
+                        </div>
+
+                        <span class="automation-live">
+                            ONLINE
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ALERTAS -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="panel-overline">
+                            MONITORAMENTO
+                        </span>
+
+                        <h3>Alertas recentes</h3>
+                    </div>
+
+                    <button class="text-button">
+                        Ver todos
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="alerts-panel">
+
+                    <div class="alert-item warning">
+
+                        <div class="alert-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+
+                        <div class="alert-content">
+
+                            <strong>
+                                Luminosidade abaixo do recomendado
+                            </strong>
+
+                            <span>
+                                O ambiente apresenta luminosidade de 742 lx.
+                            </span>
+
+                        </div>
+
+                        <time>
+                            2 min atrás
+                        </time>
+
+                    </div>
+
+
+                    <div class="alert-item success">
+
+                        <div class="alert-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <div class="alert-content">
+
+                            <strong>
+                                Sistema funcionando normalmente
+                            </strong>
+
+                            <span>
+                                Sensores respondendo corretamente.
+                            </span>
+
+                        </div>
+
+                        <time>
+                            5 min atrás
+                        </time>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                <span>
+                    SmartClass IoT © 2026
+                </span>
+
+                <span>
+                    Sistema de monitoramento inteligente
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="./js/app.js"></script>
+    <script src="./js/dashboard.js"></script>
+    <script src="./js/connection.js"></script>
+
+</body>
+
+</html>

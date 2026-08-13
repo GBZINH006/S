@@ -1,0 +1,282 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  SMARTCLASS IoT - DIAGRAMA DE CONEXÃO ESP32                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            VISTA FRONTAL DO ESP32                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                        ┌───────────────────────┐
+                        │      ESP32 DevKit     │
+                        │                       │
+            3.3V ───────┤ 3V3            D23    │
+             GND ───────┤ GND            D22    │
+                        │ D15            TX0    │
+                        │ D2             RX0    │
+    DHT22 (DATA) ───────┤ D4             D21    │
+     PIR (OUT) ──────── │ D5             D19    │
+                        │ D18            D18    │
+                        │ D19            D5     │
+                        │ D21            TX2    │
+                        │ RX2            RX2    │
+                        │ TX2            D4     │
+                        │ D22            D2     │
+                        │ D23            D15    │
+                        │ 3V3            GND    │
+                        │ EN             3V3    │
+   LDR (SINAL) ─────────┤ VP(34)         VIN    │───── 5V (USB)
+                        └───────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        SENSOR DHT22 (TEMPERATURA E UMIDADE)                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    DHT22                                      Resistor Pull-up
+    ┌───┐                                          10kΩ
+    │   │ PIN 1 (VCC) ────────┬──────────────────[####]───────┬─→ ESP32 3.3V
+    │ D │                     │                                │
+    │ H │ PIN 2 (DATA) ───────┼────────────────────────────────┴─→ ESP32 GPIO 4
+    │ T │
+    │ 2 │ PIN 3 (NC) ─────────X (não conectar)
+    │ 2 │
+    │   │ PIN 4 (GND) ────────────────────────────────────────→ ESP32 GND
+    └───┘
+
+    ⚠️ NOTA: O resistor é ESSENCIAL para funcionamento confiável!
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        SENSOR LDR (LUMINOSIDADE)                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    Divisor de Tensão:
+
+         ESP32 3.3V
+             │
+             │
+          [LDR] ← Fotoresistor (varia com luz)
+             │
+             ├────────→ ESP32 GPIO 34 (VP)
+             │
+          [10kΩ] ← Resistor fixo
+             │
+         ESP32 GND
+
+    FUNCIONAMENTO:
+    - Muita luz → LDR baixa resistência → Tensão alta em GPIO 34
+    - Pouca luz → LDR alta resistência → Tensão baixa em GPIO 34
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        SENSOR PIR HC-SR501 (PRESENÇA)                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    PIR HC-SR501
+    ┌─────────────────┐
+    │   [👁] [👁]     │  ← Sensores infravermelhos
+    │                 │
+    │  Sx [=====] Tx  │  ← Sx=Sensibilidade, Tx=Tempo
+    │                 │
+    │  VCC OUT GND    │
+    └──┬───┬────┬─────┘
+       │   │    │
+       │   │    └──────────→ ESP32 GND
+       │   │
+       │   └───────────────→ ESP32 GPIO 5
+       │
+       └───────────────────→ ESP32 5V (ou VIN)
+
+    AJUSTES:
+    - Potenciômetro Sx (Sensibilidade): Meio (12 horas)
+    - Potenciômetro Tx (Tempo): Mínimo (anti-horário total)
+    - Jumper: Posição H (modo repetitivo)
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        PROTOBOARD COMPLETA                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    TRILHA (+)  ═══════════════════════════════════════ 3.3V do ESP32
+                     │          │           │
+                  [DHT22]    [LDR]    [Capacitor]
+                     │          │        100nF
+                                │           │
+                             [10kΩ]         │
+                                │           │
+    TRILHA (-)  ═══════════════════════════════════════ GND do ESP32
+
+
+    Legenda:
+    ═══ Trilha da protoboard
+    │   Cabo jumper
+    ─   Conexão
+    [#] Componente
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        TABELA RESUMO DE CONEXÕES                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════╦═══════════════╦══════════════════════════════════════════╗
+║   COMPONENTE   ║   PINO/FIO    ║           CONECTA NO ESP32               ║
+╠════════════════╬═══════════════╬══════════════════════════════════════════╣
+║                ║ VCC (vermelho)║ 3.3V                                     ║
+║ DHT22          ║ DATA (amarelo)║ GPIO 4                                   ║
+║                ║ GND (preto)   ║ GND                                      ║
+╠════════════════╬═══════════════╬══════════════════════════════════════════╣
+║ Resistor 10kΩ  ║ Terminal 1    ║ 3.3V e DATA do DHT22                    ║
+║ (pull-up DHT)  ║ Terminal 2    ║ -                                        ║
+╠════════════════╬═══════════════╬══════════════════════════════════════════╣
+║                ║ Terminal 1    ║ 3.3V                                     ║
+║ LDR            ║ Terminal 2    ║ GPIO 34 + Resistor                       ║
+╠════════════════╬═══════════════╬══════════════════════════════════════════╣
+║ Resistor 10kΩ  ║ Terminal 1    ║ GPIO 34 e LDR                           ║
+║ (divisor LDR)  ║ Terminal 2    ║ GND                                      ║
+╠════════════════╬═══════════════╬══════════════════════════════════════════╣
+║                ║ VCC (vermelho)║ 5V (VIN)                                 ║
+║ PIR HC-SR501   ║ OUT (amarelo) ║ GPIO 5                                   ║
+║                ║ GND (preto)   ║ GND                                      ║
+╠════════════════╬═══════════════╬══════════════════════════════════════════╣
+║ Capacitor      ║ Terminal +    ║ 3.3V (opcional, reduz ruído)            ║
+║ 100nF          ║ Terminal -    ║ GND                                      ║
+╚════════════════╩═══════════════╩══════════════════════════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        PINOUT COMPLETO ESP32 DEVKIT                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                        ╔═══════════════════════╗
+                        ║   █ █ █               ║  ← LEDs
+                        ║   █████  ESP32        ║  ← Botões
+                        ║                       ║
+            ESQUERDA    ║                       ║    DIREITA
+            ────────────║───────────────────────║────────────
+            3V3  (out)──║───────────────────────║──  D23
+            GND  ────── ║───────────────────────║──  D22
+            D15  ────── ║───────────────────────║──  TX0
+            D2   ────── ║───────────────────────║──  RX0
+    DHT22 → D4   ────── ║───────────────────────║──  D21
+    PIR   → D5   ────── ║───────────────────────║──  D19  
+            D18  ────── ║───────────────────────║──  D18
+            D19  ────── ║───────────────────────║──  D5
+            D21  ────── ║───────────────────────║──  TX2
+            RX2  ────── ║───────────────────────║──  RX2
+            TX2  ────── ║───────────────────────║──  D4
+            D22  ────── ║───────────────────────║──  D2
+            D23  ────── ║───────────────────────║──  D15
+            3V3  (out)──║───────────────────────║──  GND
+            EN   ────── ║───────────────────────║──  3V3
+    LDR   → VP34 (in) ──║───────────────────────║──  VIN (5V in)
+                        ║         [USB]         ║
+                        ╚═══════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    CÓDIGO DE CORES (SUGESTÃO)                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    🔴 VERMELHO  → VCC (3.3V ou 5V)
+    ⚫ PRETO     → GND
+    🟡 AMARELO   → Sinais DATA (DHT22, PIR)
+    🟢 VERDE     → Sinais Analógicos (LDR)
+    🔵 AZUL      → Comunicação (TX/RX)
+    ⚪ BRANCO    → Outros sinais
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    LISTA DE MATERIAIS COM PREÇOS                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════╦══════════╦═════════════════════════════════════╗
+║         ITEM               ║   QTD    ║         ONDE COMPRAR / PREÇO        ║
+╠════════════════════════════╬══════════╬═════════════════════════════════════╣
+║ ESP32 DevKit V1            ║    1x    ║ Mercado Livre: R$ 25-35             ║
+║ Sensor DHT22               ║    1x    ║ Mercado Livre: R$ 15-25             ║
+║ Sensor LDR 5mm             ║    1x    ║ Mercado Livre: R$ 2-5 (pacote 10)  ║
+║ Sensor PIR HC-SR501        ║    1x    ║ Mercado Livre: R$ 8-15              ║
+║ Resistor 10kΩ              ║    2x    ║ Mercado Livre: R$ 1-3 (pacote 100) ║
+║ Protoboard 830 pontos      ║    1x    ║ Mercado Livre: R$ 10-15             ║
+║ Jumpers macho-macho        ║   20x    ║ Mercado Livre: R$ 8-12 (kit 40)    ║
+║ Cabo USB Micro             ║    1x    ║ Reuse de celular ou R$ 5-10         ║
+║ Capacitor 100nF (opcional) ║    1x    ║ Loja de eletrônica: R$ 0,50         ║
+╠════════════════════════════╬══════════╬═════════════════════════════════════╣
+║           TOTAL            ║    -     ║         R$ 70 - 120                 ║
+╚════════════════════════════╩══════════╩═════════════════════════════════════╝
+
+    💡 DICA: Compre kits no AliExpress (mais barato, demora 30-60 dias)
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    SEQUÊNCIA DE MONTAGEM RECOMENDADA                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    PASSO 1: Prepare o ESP32
+    ────────────────────────
+    □ Insira o ESP32 no centro da protoboard
+    □ Verifique se os pinos não estão entortados
+    □ Deixe espaço dos dois lados para conexões
+
+    PASSO 2: Alimentação
+    ────────────────────────
+    □ Conecte 3.3V à trilha positiva (+) vermelha
+    □ Conecte GND à trilha negativa (-) azul/preta
+    □ Use cabos curtos para evitar bagunça
+
+    PASSO 3: DHT22 primeiro (mais simples)
+    ────────────────────────
+    □ Conecte VCC do DHT22 à trilha 3.3V
+    □ Conecte DATA à GPIO 4
+    □ Conecte GND à trilha GND
+    □ Adicione resistor 10kΩ entre VCC e DATA
+
+    PASSO 4: LDR com divisor de tensão
+    ────────────────────────
+    □ Um terminal do LDR na trilha 3.3V
+    □ Outro terminal: GPIO 34 + resistor
+    □ Resistor vai para trilha GND
+
+    PASSO 5: PIR por último (usa 5V)
+    ────────────────────────
+    □ Conecte VCC do PIR ao pino VIN (5V)
+    □ Conecte OUT à GPIO 5
+    □ Conecte GND à trilha GND
+
+    PASSO 6: Verificação final
+    ────────────────────────
+    □ Confira cada conexão com diagrama
+    □ Verifique se não há curtos (3.3V tocando GND)
+    □ Conecte USB e veja se ESP32 liga (LED acende)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              FIM DO DIAGRAMA
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 NOTAS IMPORTANTES:
+
+1. NUNCA conecte 5V diretamente nos pinos GPIO! Apenas VCC/VIN aceita 5V
+2. DHT22 pode funcionar com 3.3V ou 5V, mas use 3.3V para consistência
+3. PIR precisa de 5V para funcionar corretamente
+4. LDR DEVE usar GPIO 34-39 (são os únicos ADC disponíveis no ESP32)
+5. Aguarde 1 minuto após ligar para o PIR calibrar
+
+⚠️ CUIDADOS:
+- Desligue o ESP32 antes de fazer/desfazer conexões
+- Não force os pinos do ESP32
+- Evite eletricidade estática (toque em algo metálico aterrado antes)
+- Não deixe cabos soltos que possam causar curto
+
+✅ TESTE ANTES DE PROGRAMAR:
+- Conecte USB e veja se LED do ESP32 acende
+- Meça tensão com multímetro: 3.3V e 5V presentes
+- Confira continuidade entre componentes e ESP32
+
+🔧 FERRAMENTAS ÚTEIS:
+- Multímetro (para testar tensões e continuidade)
+- Alicate de corte (para ajustar jumpers)
+- Fita isolante (para identificar cabos)
+- Etiquetas (para marcar cada sensor)
+
+═══════════════════════════════════════════════════════════════════════════════

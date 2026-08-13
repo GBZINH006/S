@@ -1,0 +1,327 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║           🔌 COMO CONFIGURAR O IP DO ESP32 NO DASHBOARD 🔌                  ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  PASSO 1: ENCONTRE O IP DO ESP32                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    1. Conecte o ESP32 no computador via USB
+    
+    2. Abra a Arduino IDE
+    
+    3. Abra: Tools → Serial Monitor
+    
+    4. Configure para 115200 baud (canto inferior direito)
+    
+    5. Pressione o botão RESET no ESP32
+    
+    6. Você verá algo assim:
+
+
+        ╔═══════════════════════════════════════════════════════╗
+        ║  Serial Monitor                               115200  ║
+        ╠═══════════════════════════════════════════════════════╣
+        ║                                                       ║
+        ║  === SmartClass IoT - ESP32 ===                      ║
+        ║  Conectando ao WiFi.......                           ║
+        ║  ✓ WiFi conectado!                                   ║
+        ║  Endereço IP: 192.168.1.105    ← COPIE ESTE IP!     ║
+        ║                                                       ║
+        ║  ✓ Servidor HTTP iniciado na porta 80               ║
+        ║                                                       ║
+        ║  Endpoints disponíveis:                              ║
+        ║    - http://192.168.1.105/                           ║
+        ║    - http://192.168.1.105/status                     ║
+        ║    - http://192.168.1.105/data                       ║
+        ║                                                       ║
+        ╚═══════════════════════════════════════════════════════╝
+
+    7. COPIE o número do IP (ex: 192.168.1.105)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  PASSO 2: TESTE O IP NO NAVEGADOR (IMPORTANTE!)                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Antes de configurar no dashboard, teste se funciona:
+
+    1. Abra um navegador (Chrome, Firefox, Edge)
+    
+    2. Digite na barra de endereços:
+       
+       http://192.168.1.105/
+       
+       (use SEU IP que copiou)
+    
+    3. Você DEVE ver uma página assim:
+
+
+        ╔═══════════════════════════════════════════════════════╗
+        ║                                                       ║
+        ║  🎓 SmartClass IoT - ESP32                           ║
+        ║                                                       ║
+        ║  ┌─────────────────────────────────────────────┐    ║
+        ║  │ Status da Conexão                           │    ║
+        ║  │ ✓ Servidor HTTP Online                      │    ║
+        ║  │ IP: 192.168.1.105                           │    ║
+        ║  └─────────────────────────────────────────────┘    ║
+        ║                                                       ║
+        ║  ┌─────────────────────────────────────────────┐    ║
+        ║  │ Dados dos Sensores                          │    ║
+        ║  │ Temperatura: 24.5°C                         │    ║
+        ║  │ Umidade: 62%                                │    ║
+        ║  │ Luminosidade: 420 lux                       │    ║
+        ║  │ Presença: 28 pessoas                        │    ║
+        ║  └─────────────────────────────────────────────┘    ║
+        ║                                                       ║
+        ╚═══════════════════════════════════════════════════════╝
+
+
+    ✅ SE APARECER ESSA PÁGINA: Perfeito! Pode continuar!
+    
+    ❌ SE NÃO APARECER: Veja a seção "Problemas Comuns" no final
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  PASSO 3: CONFIGURE NO DASHBOARD                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    1. Abra o arquivo: index.html
+    
+    2. No menu lateral, clique em: ⚙️ Configurações
+    
+    3. Você verá esta tela:
+
+
+        ╔═══════════════════════════════════════════════════════════════╗
+        ║  Configurações do Sistema                                     ║
+        ╠═══════════════════════════════════════════════════════════════╣
+        ║                                                               ║
+        ║  🔌 Conexão ESP32                                             ║
+        ║  ┌───────────────────────────────────────────────────────┐   ║
+        ║  │ ● ❌ Nenhum IP Configurado                            │   ║
+        ║  └───────────────────────────────────────────────────────┘   ║
+        ║                                                               ║
+        ║  Endereço IP do ESP32                                         ║
+        ║  ┌───────────────────────────────────────────────────────┐   ║
+        ║  │ 192.168.1.105                    ← DIGITE AQUI        │   ║
+        ║  └───────────────────────────────────────────────────────┘   ║
+        ║  Digite o IP que apareceu no Serial Monitor do Arduino        ║
+        ║                                                               ║
+        ║  Intervalo de Atualização (segundos)                          ║
+        ║  ┌───────────────────────────────────────────────────────┐   ║
+        ║  │ 5                                                     │   ║
+        ║  └───────────────────────────────────────────────────────┘   ║
+        ║  Recomendado: 5 segundos                                      ║
+        ║                                                               ║
+        ║  ┌─────────────────────┐  ┌─────────────────────┐           ║
+        ║  │ 💾 Salvar e Conectar│  │ 🔌 Testar Conexão   │           ║
+        ║  └─────────────────────┘  └─────────────────────┘           ║
+        ║                                                               ║
+        ╚═══════════════════════════════════════════════════════════════╝
+
+
+    4. CLIQUE no campo "Endereço IP do ESP32"
+    
+    5. DIGITE o IP (ex: 192.168.1.105)
+    
+    6. OPCIONAL: Clique em "🔌 Testar Conexão" para confirmar
+       
+       ✅ Se der certo: "Conexão bem-sucedida!"
+       ❌ Se falhar: Veja mensagem de erro
+    
+    7. Clique em "💾 Salvar e Conectar"
+    
+    8. PRONTO! Aguarde 2 segundos...
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  PASSO 4: CONFIRME A CONEXÃO                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Após salvar, verifique:
+
+    1. No TOPO da tela (caixa de status):
+       ● ✅ ESP32 Conectado  ← Deve mostrar isso!
+    
+    2. Na SIDEBAR (rodapé):
+       ● ESP32 Conectado
+       Modo simulação ativo
+       ↓
+       ● ESP32 Conectado     ← Mudou!
+       Última atualização: agora
+    
+    3. Volte para o DASHBOARD:
+       - Os números devem estar mudando
+       - Valores realistas dos sensores
+       - Badge de notificação pode aparecer
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  COMO SABER SE ESTÁ FUNCIONANDO?                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    ✅ CONECTADO (dados reais do ESP32):
+    ────────────────────────────────────
+    • Status: "✅ ESP32 Conectado"
+    • Números mudam quando você mexe nos sensores
+    • Valores fazem sentido:
+      - Temperatura: 15-35°C
+      - Umidade: 30-80%
+      - Luz: 0-1000 lux
+      - Presença: 0-50 pessoas
+
+
+    ❌ DESCONECTADO (dados simulados):
+    ────────────────────────────────────
+    • Status: "❌ ESP32 Desconectado" ou "Modo Simulação"
+    • Números mudam sozinhos (aleatórios)
+    • Valores podem ser estranhos
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  PROBLEMAS COMUNS E SOLUÇÕES                                                 │
+└──────────────────────────────────────────────────────────────────────────────┐
+
+    ❌ PROBLEMA 1: "Não consigo editar o campo de IP"
+    ──────────────────────────────────────────────────
+    SOLUÇÃO:
+    • Certifique-se de estar na página "Configurações"
+    • Recarregue a página (F5)
+    • Clique DENTRO do campo, não no label
+    • Use Chrome ou Firefox (não IE)
+
+
+    ❌ PROBLEMA 2: "Salvei mas continua desconectado"
+    ──────────────────────────────────────────────────
+    VERIFIQUE:
+    
+    1. ESP32 está ligado?
+       → LED deve estar aceso
+       → Serial Monitor mostra IP
+    
+    2. IP digitado está correto?
+       → Verifique vírgulas vs pontos
+       → Não coloque espaços
+       → Copie e cole do Serial Monitor
+    
+    3. ESP32 e PC na MESMA rede WiFi?
+       → Abra cmd e digite: ipconfig
+       → Veja seu IP: 192.168.1.XXX
+       → ESP32 deve ser: 192.168.1.YYY
+    
+    4. Firewall bloqueando?
+       → Desative temporariamente
+       → Windows: Painel de Controle → Firewall
+    
+    5. Teste direto no navegador funciona?
+       → Abra: http://SEU_IP/
+       → Se não abrir, problema é na rede
+
+
+    ❌ PROBLEMA 3: "ESP32 não aparece no Serial Monitor"
+    ──────────────────────────────────────────────────
+    SOLUÇÃO:
+    • Pressione botão RESET no ESP32
+    • Verifique cabo USB (use outro)
+    • Troque porta USB do computador
+    • Verifique se o código foi feito upload
+    • Configure baud para 115200
+
+
+    ❌ PROBLEMA 4: "IP muda toda vez que ligo o ESP32"
+    ──────────────────────────────────────────────────
+    SOLUÇÃO:
+    Configure IP fixo no código do ESP32:
+    
+    Adicione ANTES de WiFi.begin():
+    
+    ```cpp
+    IPAddress local_IP(192, 168, 1, 100);  // IP fixo
+    IPAddress gateway(192, 168, 1, 1);     // Gateway
+    IPAddress subnet(255, 255, 255, 0);    // Máscara
+    
+    WiFi.config(local_IP, gateway, subnet);
+    WiFi.begin(ssid, password);
+    ```
+
+
+    ❌ PROBLEMA 5: "Erro CORS no console do navegador"
+    ──────────────────────────────────────────────────
+    SOLUÇÃO:
+    O código do ESP32 já tem CORS habilitado!
+    
+    Se ainda der erro:
+    • Use servidor local (Live Server, XAMPP)
+    • Não abra direto do arquivo (file://)
+    • Ou desabilite CORS no navegador (só para teste!)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  DICAS PROFISSIONAIS                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    💡 DICA 1: Mantenha o Serial Monitor aberto
+    ───────────────────────────────────────────
+    Assim você vê se o ESP32 está recebendo requisições:
+    
+    → Dados enviados ao dashboard
+    → Status requisitado
+    
+    
+    💡 DICA 2: Use o botão "Testar Conexão"
+    ───────────────────────────────────────────
+    Antes de salvar, teste se o IP funciona.
+    Economiza tempo!
+    
+    
+    💡 DICA 3: Anote seu IP
+    ───────────────────────────────────────────
+    Cole num papel ou Bloco de Notas:
+    "IP do ESP32: 192.168.1.105"
+    
+    
+    💡 DICA 4: Configure IP fixo
+    ───────────────────────────────────────────
+    Se o IP muda sempre, use IP fixo (veja Problema 4)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  CHECKLIST FINAL                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Antes de apresentar:
+
+    □ ESP32 ligado e com LED aceso
+    □ Serial Monitor mostra IP
+    □ IP testado no navegador (abre página)
+    □ IP configurado no dashboard
+    □ Status mostra "✅ ESP32 Conectado"
+    □ Dados mudando no dashboard
+    □ Sensores respondendo (teste ao vivo)
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║               ✅ PRONTO! SEU ESP32 ESTÁ CONFIGURADO! ✅                      ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+📝 RESUMO RÁPIDO (30 SEGUNDOS):
+
+    1. Ligue ESP32 → Veja IP no Serial Monitor
+    2. Teste IP no navegador → http://SEU_IP/
+    3. Abra index.html → Configurações
+    4. Digite IP → Salvar e Conectar
+    5. Verifique: "✅ ESP32 Conectado"
+    6. PRONTO! 🎉
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                SmartClass IoT © 2026 - Guia de Configuração
+═══════════════════════════════════════════════════════════════════════════════
