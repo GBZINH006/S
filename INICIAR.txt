@@ -1,0 +1,184 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              🚀 SMARTCLASS IoT - COMO INICIAR O PROJETO 🚀                   ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  PASSO 1: INICIAR BACKEND (JÁ ESTÁ RODANDO!)
+═══════════════════════════════════════════════════════════════════════════════
+
+O backend JÁ ESTÁ RODANDO em segundo plano! ✅
+
+Se precisar reiniciar:
+
+1. Abra PowerShell ou CMD
+2. Navegue até: cd backend
+3. Execute: npm start
+
+Você verá:
+╔══════════════════════════════════════════════════════════════╗
+║           🚀 SMARTCLASS IoT API - BACKEND REAL 🚀            ║
+╚══════════════════════════════════════════════════════════════╝
+
+✓ API rodando em: http://localhost:3000
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  PASSO 2: CONFIGURAR DASHBOARD (10 SEGUNDOS)
+═══════════════════════════════════════════════════════════════════════════════
+
+MÉTODO RÁPIDO (Página automática):
+───────────────────────────────────
+
+1. Abra: configurar_api.html
+2. Clique: "💾 Salvar e Configurar"
+3. Clique: "🔌 Testar Conexão"
+4. Clique: "📊 Abrir Dashboard"
+
+PRONTO! ✅
+
+
+MÉTODO MANUAL (Dashboard direto):
+──────────────────────────────────
+
+1. Abra: index.html
+2. Clique: Configurações (menu lateral)
+3. Digite: http://localhost:3000/data
+4. Clique: "Salvar e Conectar"
+
+Status deve mostrar: ✅ API Conectada
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  PASSO 3: PROGRAMAR ESP32 (5 MINUTOS)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Abra Arduino IDE
+2. Abra: backend/SmartClass_ESP32.ino
+3. Altere linhas 11-12:
+
+   const char* ssid = "SEU_WIFI";           ← Seu WiFi
+   const char* password = "SUA_SENHA";       ← Sua senha
+
+4. Altere linha 15 (descubra seu IP com: ipconfig):
+
+   const char* apiURL = "http://10.121.36.131:3000/data";  ← IP do seu PC
+
+5. Conecte ESP32 no USB
+6. Tools → Board → ESP32 Dev Module
+7. Tools → Port → Selecione a porta COM
+8. Clique em Upload (→)
+9. Aguarde "Upload completo"
+
+10. Abra Serial Monitor (Ctrl+Shift+M)
+11. Configure: 115200 baud
+12. Você verá:
+
+    ✓ WiFi conectado!
+    ✓ IP local: 192.168.1.105
+    📤 Enviando dados...
+    ✓ Dados enviados com sucesso!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  VERIFICAR SE ESTÁ FUNCIONANDO
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ BACKEND RODANDO?
+   Abra: http://localhost:3000/status
+   Deve aparecer: {"status":"online",...}
+
+✅ DASHBOARD CONECTADO?
+   Status no topo: "✅ API Conectada"
+
+✅ ESP32 ENVIANDO DADOS?
+   Serial Monitor: "✓ Dados enviados com sucesso!"
+   Dashboard: Números mudando em tempo real
+
+✅ TUDO OK?
+   Temperatura, umidade e luminosidade atualizando a cada 5 segundos! 🎉
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  HARDWARE NECESSÁRIO
+═══════════════════════════════════════════════════════════════════════════════
+
+• ESP32 (qualquer modelo)
+• DHT22 - Sensor temperatura/umidade
+• LDR - Sensor de luz (fotoresistor)
+• Resistor 10kΩ (pull-down LDR)
+• Resistor 4.7kΩ (pull-up DHT22)
+• Protoboard e jumpers
+
+CONEXÕES:
+
+DHT22:
+  VCC  → 3.3V
+  GND  → GND
+  DATA → GPIO 4 (com resistor 4.7kΩ para 3.3V)
+
+LDR:
+  Um lado → 3.3V
+  Outro lado → GPIO 34 + Resistor 10kΩ para GND
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  PROBLEMAS COMUNS
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ Backend não inicia?
+   → Certifique-se que Node.js está instalado
+   → Execute: npm install (na pasta backend)
+   → Tente: npm start
+
+❌ Dashboard não conecta?
+   → Backend está rodando?
+   → URL está correta? http://localhost:3000/data
+   → Teste no navegador: http://localhost:3000/status
+
+❌ ESP32 não envia dados?
+   → WiFi SSID e senha corretos?
+   → IP do PC está correto? (use: ipconfig)
+   → Backend está rodando?
+   → Firewall bloqueando porta 3000?
+
+❌ Sensores não funcionam?
+   → DHT22 conectado no GPIO 4?
+   → LDR conectado no GPIO 34?
+   → Resistores corretos?
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  ARQUIVOS IMPORTANTES
+═══════════════════════════════════════════════════════════════════════════════
+
+📄 index.html                    → Dashboard principal
+📄 configurar_api.html           → Configuração rápida da API
+📁 backend/server.js             → Backend API
+📁 backend/SmartClass_ESP32.ino  → Código para ESP32
+📁 backend/README.md             → Documentação completa
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  COMANDOS ÚTEIS
+═══════════════════════════════════════════════════════════════════════════════
+
+Iniciar backend:
+  cd backend
+  npm start
+
+Parar backend:
+  Ctrl + C (no terminal)
+
+Descobrir IP do PC:
+  ipconfig
+
+Testar API:
+  http://localhost:3000/status (no navegador)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                     SmartClass IoT © 2026 - Projeto Real
+═══════════════════════════════════════════════════════════════════════════════
