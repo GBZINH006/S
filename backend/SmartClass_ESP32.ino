@@ -6,12 +6,12 @@
 // CONFIGURAÇÕES - ALTERE AQUI
 // ==========================================
 
-// WiFi
-const char* ssid = "SEU_WIFI_AQUI";
-const char* password = "SUA_SENHA_AQUI";
+// WiFi - CONFIGURE COM SEU WIFI
+const char* ssid = "SEU_WIFI";        // ← ALTERE: Nome da sua rede WiFi
+const char* password = "SUA_SENHA";    // ← ALTERE: Senha do WiFi
 
-// API Backend
-const char* apiURL = "http://192.168.1.100:3000/data";  // ALTERE PARA IP DO SEU PC
+// API Backend - JÁ CONFIGURADO COM IP DO SEU PC
+const char* apiURL = "http://10.121.36.131:3000/data";  // ✅ IP detectado automaticamente
 
 // Sensores
 #define DHTPIN 4          // Pino do DHT22
